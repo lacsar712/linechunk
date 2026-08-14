@@ -25,7 +25,9 @@ func SplitBytes(data []byte, cfg Config) [][]byte {
 		if j > len(data) {
 			j = len(data)
 		}
-		out = append(out, data[i:j])
+		cp := make([]byte, j-i)
+		copy(cp, data[i:j])
+		out = append(out, cp)
 	}
 	return out
 }
